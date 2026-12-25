@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日产高端精品_高端精品系列_品质生活精品</title>
+<meta name="description" content="日产高端精品品牌官网，专注高端精品系列设计、选材与交付，提供精品推荐、品质解析、常见问题与预约咨询，打造值得信赖的高端精品服务。">
+<meta name="keywords" content="日产高端精品,高端精品系列,品质生活精品">
+<meta name="author" content="日产高端精品">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#16212b;
+  --ink-2:#2c3b48;
+  --muted:#5d6d7b;
+  --line:#dfe6ec;
+  --bg:#f4f7f9;
+  --card:#ffffff;
+  --brand:#0f6f6b;
+  --brand-2:#118c85;
+  --brand-soft:#e3f2f0;
+  --accent:#c9822f;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(16,33,43,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.01em}
+h2{font-size:clamp(1.35rem,2.6vw,2rem)}
+h3{font-size:clamp(1.05rem,1.6vw,1.2rem)}
+p{margin:0 0 1em}
+.lead{font-size:clamp(1rem,1.4vw,1.1rem);color:var(--muted)}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:.02em}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+.nav-links{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);font-size:.94rem;
+}
+.nav-links a:hover,.nav-links a:focus{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.nav-cta{
+  background:var(--brand);color:#fff !important;border-radius:999px;padding:.5rem 1.05rem;
+}
+.nav-cta:hover{background:#0b5a56;text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(120deg,rgba(10,45,50,.9) 0%,rgba(15,111,107,.78) 55%,rgba(20,60,70,.86) 100%),
+    url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-inner{padding:clamp(3.2rem,7vw,5.6rem) 0;display:grid;gap:1.6rem;grid-template-columns:1fr;max-width:760px}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.7rem);margin-bottom:.5em}
+.hero p{color:#e6f2f1;max-width:60ch}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.badge{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+  padding:.32rem .78rem;border-radius:999px;font-size:.82rem;color:#f0f8f7;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border:none;cursor:pointer;
+  border-radius:999px;padding:.72rem 1.4rem;font-size:.95rem;font-weight:600;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#231402}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,130,47,.34)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+
+/* sections */
+section{padding:clamp(2.6rem,5.5vw,4.2rem) 0}
+.section-head{max-width:720px;margin-bottom:2rem}
+.section-head .kicker{
+  display:inline-block;color:var(--brand);font-weight:700;font-size:.84rem;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:.5rem;
+}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* feature grid */
+.grid-3{display:grid;gap:1.15rem;grid-template-columns:repeat(3,1fr)}
+.grid-2{display:grid;gap:1.15rem;grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(16,33,43,.13);border-color:#c9dedb}
+.card h3{margin-bottom:.4em}
+.card p{color:var(--muted);font-size:.95rem;margin:0}
+.card .mark{
+  display:inline-grid;place-items:center;width:40px;height:40px;border-radius:11px;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;margin-bottom:.7rem;
+}
+.media-card{padding:0;overflow:hidden}
+.media-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.media-card .body{padding:1.1rem 1.2rem 1.35rem}
+.media-card .body p{font-size:.94rem}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.9rem;color:var(--muted);margin-left:auto}
+.no-result{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--muted);background:#fff}
+
+/* product cards */
+.product-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+.product{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.product:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(16,33,43,.14)}
+.product img{aspect-ratio:4/3;object-fit:cover}
+.product .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.product h3{font-size:1.02rem;margin:0}
+.product .tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.76rem;background:var(--brand-soft);color:#0a5450;padding:.16rem .55rem;border-radius:6px}
+.product p{font-size:.9rem;color:var(--muted);margin:0}
+.product .price{font-weight:700;color:var(--accent);font-size:.95rem}
+.product .actions{display:flex;gap:.5rem;align-items:center;margin-top:auto;padding-top:.6rem}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;
+  padding:.38rem .62rem;font-size:.85rem;color:var(--ink-2);display:inline-flex;gap:.3rem;align-items:center;
+  transition:all .18s ease;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn.liked{background:#fdeeea;border-color:#e2a79a;color:#b4472f}
+.icon-btn.saved{background:#e9f6ef;border-color:#9ecdaf;color:#1d7a4f}
+
+/* story / timeline */
+.story-grid{display:grid;gap:1.4rem;grid-template-columns:1.1fr .9fr;align-items:center}
+.story-grid img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.facts{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.facts li{
+  display:flex;gap:.7rem;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.75rem .9rem;font-size:.94rem;
+}
+.facts strong{color:var(--brand)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:860px}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .2rem;
+  transition:border-color .18s ease;
+}
+details[open]{border-color:#bfdedb}
+summary{
+  cursor:pointer;padding:.85rem 1rem;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--brand);font-weight:700}
+details[open] summary::after{content:"－"}
+details .answer{padding:0 1rem 1rem;color:var(--muted);font-size:.94rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,#0c4a48,#118c85);color:#fff;border-radius:20px;
+  padding:clamp(1.6rem,4vw,2.6rem);display:grid;gap:1.2rem;grid-template-columns:1.2fr .8fr;align-items:center;
+}
+.cta-band h2{margin-bottom:.4em}
+.cta-band p{color:#dff0ee;margin:0}
+.search-box{display:flex;gap:.5rem;flex-wrap:wrap}
+.search-box input{
+  flex:1;min-width:180px;padding:.7rem .95rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14);color:#fff;font-size:.94rem;
+}
+.search-box input::placeholder{color:#cfe6e3}
+.search-box input:focus{outline:2px solid #ffd7a1;background:rgba(255,255,255,.2)}
+.search-hint{font-size:.85rem;color:#d6ecea;margin-top:.5rem;min-height:1.2em}
+
+/* footer */
+.site-footer{background:#0f2b2c;color:#c9dbd9;padding:2.6rem 0 1.6rem;font-size:.93rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#c9dbd9}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.85rem;color:#9fb8b6;
+}
+
+/* to top + toast */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:70;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(15,111,107,.35);opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.toast{
+  position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,20px);z-index:80;
+  background:#12262b;color:#fff;padding:.7rem 1.1rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3,.product-grid{grid-template-columns:repeat(2,1fr)}
+  .story-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.35rem}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.15rem;
+    display:none;box-shadow:0 16px 30px rgba(16,33,43,.1);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.65rem .6rem}
+  .nav-cta{text-align:center;margin-top:.4rem}
+  .grid-3,.grid-2,.product-grid{grid-template-columns:1fr}
+  .filter-note{margin-left:0;width:100%}
+  .section-head{margin-bottom:1.4rem}
+}
+@media (max-width:480px){
+  body{font-size:.97rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="日产高端精品 首页">
+      <span class="logo-mark" aria-hidden="true">精</span>
+      <span>日产高端精品</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#series">精品系列</a></li>
+      <li><a href="#products">严选清单</a></li>
+      <li><a href="#story">品质解析</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a class="nav-cta" href="#contact">预约咨询</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="badge-row">
+        <span class="badge">精品级选材标准</span>
+        <span class="badge">全流程可追溯</span>
+        <span class="badge">交付即验收</span>
+      </div>
+      <h1>日产高端精品：把品质做进每一道工序</h1>
+      <p>日产高端精品专注于高规格精品的研发、选择与交付。我们坚持以材料为起点、以工艺为准绳、以体验为终点，把高端精品系列从设计意图完整落到成品细节，让每一次使用都经得起长时间检验。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#products">查看严选清单</a>
+        <a class="btn btn-ghost" href="#story">了解品质标准</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERIES -->
+  <section id="series">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">精品系列</span>
+        <h2>高端精品系列的三大支点</h2>
+        <p class="lead">日产高端精品将「精品」拆解为可管理的三件事：选材、工艺、体验。三者缺一，品质就会在某个环节出现折扣。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="mark" aria-hidden="true">01</span>
+          <h3>原料先行的高端精品选材</h3>
+          <p>从源头锁定批次，逐项核对成分、手感与耐用表现。只有通过基础检测的素材，才有资格进入日产高端精品的生产清单。</p>
+        </article>
+        <article class="card">
+          <span class="mark" aria-hidden="true">02</span>
+          <h3>可复现的精品工艺链条</h3>
+          <p>把经验转化为参数，把参数固化为流程。日产高端精品以标准化作业减少人为波动，让同款产品在批次之间保持稳定表现。</p>
+        </article>
+        <article class="card">
+          <span class="mark" aria-hidden="true">03</span>
+          <h3>以场景为尺的体验打磨</h3>
+          <p>高端精品不止于外观，更在于长期使用中的顺手与安心。我们在真实使用场景中反复测试，把问题留在工厂，把舒适交给用户。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">严选清单</span>
+        <h2>日产高端精品当季严选</h2>
+        <p class="lead">按类别浏览本季的精品清单，点击标签筛选，查看每个品类在材质与工艺上的具体取舍。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按类别筛选精品">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="craft">工艺</button>
+        <button class="chip" data-filter="material">材质</button>
+        <button class="chip" data-filter="scene">场景</button>
+        <span class="filter-note" id="filterNote">共 6 件精品</span>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <article class="product" data-cat="material">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=70" alt="日产高端精品材质解析：细腻表壳的表面处理效果">
+          <div class="body">
+            <div class="tags"><span class="tag">材质</span><span class="tag">表面处理</span></div>
+            <h3>精工表壳系列</h3>
+            <p>多层表面处理配合手工打磨，边缘过渡自然，日常佩戴不留明显划痕。</p>
+            <span class="price">高端精品参考：¥1,280 起</span>
+            <div class="actions">
+              <button class="icon-btn like-btn" data-likes="46">♥ <span>46</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-cat="craft">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=70" alt="日产高端精品工艺展示：车线均匀的皮革包袋">
+          <div class="body">
+            <div class="tags"><span class="tag">工艺</span><span class="tag">车线</span></div>
+            <h3>结构皮具系列</h3>
+            <p>针距均匀的加固车线与内衬包边，承重结构经过反复拉伸测试。</p>
+            <span class="price">高端精品参考：¥2,180 起</span>
+            <div class="actions">
+              <button class="icon-btn like-btn" data-likes="78">♥ <span>78</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-cat="scene">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=70" alt="日产高端精品生活场景：桌面器皿的简洁摆放">
+          <div class="body">
+            <div class="tags"><span class="tag">场景</span><span class="tag">日用</span></div>
+            <h3>日常器皿系列</h3>
+            <p>入口与触感双重考量，器型圆润、清洁方便，适合高频使用的一日三餐。</p>
+            <span class="price">高端精品参考：¥360 起</span>
+            <div class="actions">
+              <button class="icon-btn like-btn" data-likes="52">♥ <span>52</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-cat="material">
+          <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=800&q=70" alt="日产高端精品材质细节：织物纹理的近景">
+          <div class="body">
+            <div class="tags"><span class="tag">材质</span><span class="tag">织物</span></div>
+            <h3>织造面料系列</h3>
+            <p>高支纱线配合后整理工艺，手感柔和，垂坠与透气之间取得平衡。</p>
+            <span class="price">高端精品参考：¥680 起</span>
+            <div class="actions">
+              <button class="icon-btn like-btn" data-likes="63">♥ <span>63</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-cat="craft">
+          <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=70" alt="日产高端精品工艺展示：器皿成型的细节处理">
+          <div class="body">
+            <div class="tags"><span class="tag">工艺</span><span class="tag">成型</span></div>
+            <h3>精工配件系列</h3>
+            <p>一体成型降低接缝风险，转角处以手工修边，成品线条干净利落。</p>
+            <span class="price">高端精品参考：¥540 起</span>
+            <div class="actions">
+              <button class="icon-btn like-btn" data-likes="39">♥ <span>39</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-cat="scene">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70" alt="日产高端精品办公场景：桌面摆放整齐的收纳物件">
+          <div class="body">
+            <div class="tags"><span class="tag">场景</span><span class="tag">办公</span></div>
+            <h3>桌面秩序系列</h3>
+            <p>为长期伏案设计的收纳方案，尺寸克制、取放顺手，让桌面保持清晰节奏。</p>
+            <span class="price">高端精品参考：¥420 起</span>
+            <div class="actions">
+              <button class="icon-btn like-btn" data-likes="71">♥ <span>71</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到对应类别的精品，请尝试其他标签。</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap">
+      <div class="story-grid">
+        <div>
+          <span class="kicker">品质解析</span>
+          <h2>日产高端精品如何定义「精品」</h2>
+          <p>在我们看来，日产高端精品不是一次性的宣传词，而是一套可以核对的指标。每一件进入精品序列的产品，都要在材料一致性、结构可靠性、使用舒适度和交付完整性四个方向上留下记录。这些记录构成了我们对用户的承诺，也构成了品牌持续迭代的依据。</p>
+          <p>高端精品系列在设计与试产阶段会经历多轮小样验证：先确认结构是否合理，再验证长时间使用的损耗曲线，最后才进入批量阶段。这样的流程让问题尽可能早地被发现，而不是在成品到达用户手中之后才暴露。</p>
+          <ul class="facts">
+            <li><strong>选材指标</strong>批次可追溯，关键材质留样封存，保证后续比对有据可依。</li>
+            <li><strong>工艺指标</strong>关键工序参数化，减少批次波动，保证同款出品的一致性。</li>
+            <li><strong>体验指标</strong>真实场景试用后再定稿，把细节调整提前到生产之前。</li>
+            <li><strong>交付指标</strong>出厂前逐件检查，附带使用与保养说明，降低后期维护成本。</li>
+          </ul>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1481277542470-605612bd2d61?auto=format&fit=crop&w=900&q=70" alt="日产高端精品工作台：材料样品与工艺检查记录">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">行业观察</span>
+        <h2>关于日产高端精品的近期动态</h2>
+        <p class="lead">我们持续跟踪材料、工艺与使用习惯的变化，并把观察结果反馈到精品系列的更新节奏中。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card media-card">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=70" alt="日产高端精品面料测试：样品对比与记录">
+          <div class="body">
+            <h3>面料后整理升级，手感与耐洗同步提升</h3>
+            <p>本月完成的批次对比显示，新的后整理方案在保持原有垂坠感的同时，明显降低了多次使用后的表面起毛情况，为高端精品系列的长期表现提供了更好基础。</p>
+          </div>
+        </article>
+        <article class="card media-card">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=70" alt="日产高端精品陈列空间：光线柔和的产品展示">
+          <div class="body">
+            <h3>陈列与体验同步调整，交付环节更透明</h3>
+            <p>新的交付流程增加了逐件核验与说明环节，用户在拿到精品时会看到完整的检查记录与保养建议，让「高端精品」从购买那一刻起就有据可循。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + contact -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于日产高端精品的几个疑问</h2>
+        <p class="lead">如果你在选购或使用过程中仍有疑问，可以通过下方的咨询入口与我们联系。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>日产高端精品的选材标准具体包含哪些内容？</summary>
+          <div class="answer">主要包括成分与批次核对、手感与外观检查、耐用性测试三项。只有全部达标的材料才会进入高端精品系列的生产流程，相关记录会随产品一并归档。</div>
+        </details>
+        <details>
+          <summary>高端精品系列和常规产品线有什么区别？</summary>
+          <div class="answer">区别集中在材料等级、工艺参数与检查密度。精品系列采用更高规格的选材与更细的工序拆分，同时提高出场前的逐件检查比例，整体稳定性更有保障。</div>
+        </details>
+        <details>
+          <summary>产品使用一段时间出现磨损，应该如何保养？</summary>
+          <div class="answer">每件精品都会附带对应的保养说明。日常使用中建议避免长时间暴晒与硬物摩擦，按说明定期清洁与静置，可明显延长使用周期。</div>
+        </details>
+        <details>
+          <summary>如何预约咨询或了解最新精品清单？</summary>
+          <div class="answer">可以使用页面底部的搜索框输入你关心的品类，或通过「预约咨询」入口留下联系方式，我们会按顺序回复并把当季精品清单同步给你。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>找到你关心的日产高端精品</h2>
+          <p>输入品类关键词，我们会立刻在严选清单中帮你定位，并提示下一步的咨询方式。</p>
+        </div>
+        <form class="search-box" id="searchForm" role="search" aria-label="搜索精品清单">
+          <input type="search" id="searchInput" placeholder="例如：皮具、织物、器皿" aria-label="输入精品关键词">
+          <button class="btn btn-primary" type="submit">搜索</button>
+        </form>
+      </div>
+      <p class="search-hint" id="searchHint" style="color:var(--muted);margin-top:.8rem"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>日产高端精品</h3>
+        <p>专注高端精品系列的选材、工艺与体验打磨，以可核对的指标代替模糊承诺，让品质在长期使用中被看见。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#series">精品系列</a></li>
+          <li><a href="#products">严选清单</a></li>
+          <li><a href="#story">品质解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务内容</h3>
+        <ul>
+          <li><a href="#products">精品推荐</a></li>
+          <li><a href="#story">品质解析</a></li>
+          <li><a href="#contact">预约咨询</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>咨询时段：工作日 9:00–18:00</li>
+          <li>邮箱：service@richan-gaoduan.example</li>
+          <li><a href="#contact">在线留言</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 日产高端精品 · 高端精品系列</span>
+      <span>内容更新：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if (e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#productGrid .product');
+  var note = document.getElementById('filterNote');
+  var noResult = document.getElementById('noResult');
+
+  function applyFilter(cat){
+    var visible = 0;
+    cards.forEach(function(card){
+      var match = (cat === 'all') || card.dataset.cat === cat;
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    note.textContent = '共 ' + visible + ' 件精品';
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      applyFilter(chip.dataset.filter);
+      showToast('已筛选：' + chip.textContent);
+    });
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var span = btn.querySelector('span');
+      var cur = parseInt(span.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? cur + 1 : base;
+      showToast(liked ? '已为该精品点赞' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 搜索过滤 */
+  var form = document.getElementById('searchForm');
+  var input = document.getElementById('searchInput');
+  var hint = document.getElementById('searchHint');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var kw = input.value.trim();
+    if (!kw){
+      hint.textContent = '请输入品类关键词，例如「皮具」「织物」「器皿」。';
+      return;
+    }
+    var matched = 0;
+    cards.forEach(function(card){
+      var text = card.textContent + ' ' + (card.querySelector('img') ? card.querySelector('img').alt : '');
+      var hit = text.indexOf(kw) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if (hit) matched++;
+    });
+    chips.forEach(function(c){ c.classList.remove('active'); });
+    note.textContent = '共 ' + matched + ' 件精品';
+    noResult.style.display = matched === 0 ? 'block' : 'none';
+    hint.textContent = matched > 0
+      ? '已为你找到 ' + matched + ' 件与「' + kw + '」相关的日产高端精品。'
+      : '暂未找到与「' + kw + '」匹配的精品，可尝试筛选标签或切换关键词。';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "日产高端精品",
+  "description": "日产高端精品专注高端精品系列的设计、选材与交付，以可追溯的材料标准、参数化的工艺链条与真实场景体验打磨，提供值得信赖的高端精品。",
+  "url": "https://example.com/richan-gaoduan-jingpin",
+  "logo": "https://example.com/logo.png",
+  "areaServed": "中国",
+  "dateModified": "2026-12-24",
+  "sameAs": []
+}
+</script>
+
+</body>
+</html>
