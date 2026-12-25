@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b2b发帖软件_自动批量发布工具_外贸商机推广平台</title>
+<meta name="description" content="星辰B2B发帖软件提供自动批量发布、多平台同步与商机监测，帮助外贸与内贸企业高效铺货，解决人工发帖耗时难题。">
+<meta name="keywords" content="b2b发帖软件,批量发帖工具,自动发帖软件,外贸推广,商机监测">
+<meta property="og:title" content="星辰B2B发帖软件发布指南">
+<meta property="og:description" content="企业级b2b发帖软件，支持多平台批量发布、定时任务与询盘监测。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f5fd6;
+  --brand-dark:#123c8c;
+  --accent:#f2a33a;
+  --ink:#16223b;
+  --muted:#5b6b85;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --line:#dfe6f3;
+  --ok:#1f9d68;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,60,140,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,1.2rem + 2.4vw,2.9rem);letter-spacing:-.5px;}
+h2{font-size:clamp(1.35rem,1.05rem + 1.2vw,2rem);}
+h3{font-size:clamp(1.05rem,.95rem + .5vw,1.3rem);}
+p{margin:0 0 1em;}
+.container{width:min(1180px,92vw);margin-inline:auto;}
+.btn{
+  display:inline-block;padding:.7em 1.5em;border-radius:999px;border:1px solid transparent;
+  background:var(--brand);color:#fff;font-weight:600;cursor:pointer;transition:.25s;
+  font-size:.95rem;
+}
+.btn:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px);}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);}
+.btn.ghost:hover{background:rgba(255,255,255,.15);}
+.btn.soft{background:#e8effc;color:var(--brand-dark);border-color:#cfdcf7;}
+.btn.soft:hover{background:#d9e5fb;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;}
+.logo{font-weight:800;font-size:1.22rem;color:var(--brand-dark);letter-spacing:.5px;display:flex;align-items:center;gap:.5rem;}
+.logo .dot{width:.7em;height:.7em;border-radius:50%;background:var(--accent);display:inline-block;}
+nav.main ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;}
+nav.main a{color:var(--ink);font-size:.95rem;font-weight:500;padding:.3em 0;border-bottom:2px solid transparent;transition:.2s;}
+nav.main a:hover,nav.main a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none;}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.4em .7em;font-size:1.1rem;cursor:pointer;color:var(--brand-dark);
+}
+@media (max-width:860px){
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:1rem 4vw;box-shadow:var(--shadow);}
+  nav.main.open{display:block;}
+  nav.main ul{flex-direction:column;gap:.9rem;}
+  .nav-toggle{display:block;}
+}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#0d2a63 0%,#1f5fd6 55%,#3f86f2 100%);
+  padding:clamp(3rem,6vw,6rem) 0 clamp(3rem,5vw,4.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.22),transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;}
+.hero p.lead{font-size:clamp(1rem,.9rem + .4vw,1.15rem);color:#dbe6ff;max-width:36em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2rem;}
+.hero-stats div strong{display:block;font-size:1.6rem;color:#ffd699;}
+.hero-stats div span{font-size:.85rem;color:#c9d9ff;}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:16px;padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:10px;}
+.hero-card figcaption{font-size:.82rem;color:#d6e3ff;margin-top:.6rem;}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;}
+}
+
+/* sections */
+section{padding:clamp(2.6rem,5vw,4.5rem) 0;}
+.section-head{max-width:52em;margin-bottom:2rem;}
+.section-head .eyebrow{color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;}
+.section-head p{color:var(--muted);}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+@media (max-width:960px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:680px){.grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6d6f5;}
+.card h3{margin-bottom:.4em;}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:0;}
+.card .icon{
+  width:2.6rem;height:2.6rem;border-radius:12px;background:#e8effc;color:var(--brand);
+  display:grid;place-items:center;font-weight:800;margin-bottom:.9rem;
+}
+
+/* filter & search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem;}
+.search-box{display:flex;flex:1 1 240px;max-width:380px;}
+.search-box input{
+  flex:1;padding:.65em .9em;border:1px solid var(--line);border-radius:10px 0 0 10px;
+  font-size:.95rem;outline:none;background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,95,214,.15);}
+.search-box button{
+  border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:0 10px 10px 0;
+  padding:0 1.1em;cursor:pointer;font-weight:600;
+}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.35em 1em;font-size:.85rem;cursor:pointer;transition:.2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand);}
+.tag.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.filter-note{font-size:.86rem;color:var(--muted);}
+.empty-tip{display:none;padding:1.5rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* article list */
+.article-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;display:flex;flex-direction:column;transition:.25s;}
+.article-card:hover{box-shadow:var(--shadow);transform:translateY(-4px);}
+.article-card .meta{font-size:.8rem;color:var(--brand);font-weight:600;margin-bottom:.4em;}
+.article-card h3{font-size:1.08rem;}
+.article-card p{color:var(--muted);font-size:.92rem;}
+.article-actions{display:flex;gap:.6rem;margin-top:auto;padding-top:1rem;align-items:center;flex-wrap:wrap;}
+.chip-btn{
+  border:1px solid var(--line);background:#fafbff;color:var(--muted);border-radius:999px;
+  padding:.32em .9em;font-size:.82rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.3em;
+}
+.chip-btn:hover{border-color:var(--brand);color:var(--brand);}
+.chip-btn.liked{background:#ffe9e9;border-color:#f5a3a3;color:#c33;}
+.chip-btn.saved{background:#e6f6ef;border-color:#8ed6b6;color:var(--ok);}
+
+/* steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.step{background:#fff;border-left:4px solid var(--brand);border-radius:10px;padding:1.2rem;position:relative;}
+.step::before{
+  counter-increment:step;content:counter(step);font-weight:800;color:var(--brand);
+  font-size:1.5rem;display:block;margin-bottom:.3rem;
+}
+.step p{color:var(--muted);font-size:.9rem;margin:0;}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.steps{grid-template-columns:1fr;}}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.5rem;text-align:center;transition:.25s;position:relative;}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.price-card.featured{border-color:var(--brand);box-shadow:var(--shadow);}
+.price-card.featured::before{
+  content:"推荐";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#3a2600;font-size:.78rem;font-weight:700;padding:.15em 1em;border-radius:999px;
+}
+.price-card .amount{font-size:2.1rem;font-weight:800;color:var(--brand-dark);}
+.price-card ul{list-style:none;padding:0;margin:1.2rem 0;text-align:left;font-size:.9rem;color:var(--muted);}
+.price-card li{padding:.3em 0;border-bottom:1px dashed var(--line);}
+.price-card li:last-child{border-bottom:none;}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr;}}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:1rem;
+  font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f7f9ff;}
+.faq-q .plus{color:var(--brand);font-size:1.25rem;transition:transform .25s;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;color:var(--muted);font-size:.94rem;}
+.faq-item.open .faq-a{max-height:320px;padding:0 1.2rem 1.1rem;}
+
+/* newsletter / testimonial */
+.tip-banner{
+  background:linear-gradient(120deg,#123c8c,#1f5fd6);color:#fff;border-radius:20px;
+  padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem;align-items:center;
+}
+.tip-banner h2{color:#fff;}
+.tip-banner p{color:#d8e4ff;}
+@media (max-width:780px){.tip-banner{grid-template-columns:1fr;}}
+
+/* footer */
+footer.site{background:#10203f;color:#c3cfe6;padding:3rem 0 1.5rem;font-size:.9rem;}
+footer.site h4{color:#fff;font-size:1rem;margin-bottom:.7em;}
+footer.site a{color:#a9bfe6;}
+footer.site a:hover{color:#fff;}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;color:#8fa2c4;}
+@media (max-width:780px){.foot-grid{grid-template-columns:1fr 1fr;}}
+
+/* toast & modal & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);background:#10203f;color:#fff;
+  padding:.7em 1.4em;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,32,63,.55);display:none;place-items:center;z-index:100;padding:1rem;
+}
+.modal-mask.open{display:grid;}
+.modal-box{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.8rem;box-shadow:0 20px 50px rgba(0,0,0,.25);max-height:86vh;overflow:auto;}
+.modal-box h3{margin-top:0;}
+.modal-close{border:none;background:#eef2fb;color:var(--ink);border-radius:10px;padding:.3em .8em;cursor:pointer;float:right;font-size:1rem;}
+.modal-box label{display:block;font-size:.88rem;margin:.7rem 0 .25rem;font-weight:600;}
+.modal-box input,.modal-box textarea,.modal-box select{
+  width:100%;padding:.6em .8em;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;
+}
+.modal-box textarea{min-height:100px;resize:vertical;}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.3s;z-index:80;
+}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{background:var(--brand-dark);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top"><span class="dot"></span>b2b发帖软件</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#workflow">发布流程</a></li>
+        <li><a href="#insights">实战资讯</a></li>
+        <li><a href="#plans">版本价格</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#contact">获取试用</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>b2b发帖软件，让商机铺货变成一件省心的事</h1>
+        <p class="lead">面向外贸工厂、内贸批发与跨境贸易团队，星辰b2b发帖软件将账号管理、内容批量生成、定时发布与询盘回收串成一条流水线。人工一天发二十条，软件一小时可完成数百条高质量进帖。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">预约演示</a>
+          <a class="btn ghost" href="#insights">查看实战资讯</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>320+</strong><span>合作B2B平台</span></div>
+          <div><strong>4.7万</strong><span>企业账号在用</span></div>
+          <div><strong>98.6%</strong><span>发布成功率</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80" alt="外贸业务员使用b2b发帖软件批量发布产品信息的工位场景" loading="lazy">
+        <figcaption>b2b发帖软件内置任务面板，实时显示各平台发布进度与异常回执。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Core Capability</div>
+        <h2>一款b2b发帖软件应该解决的三类难题</h2>
+        <p>批量重复劳动只是表层问题，真正消耗团队心力的，是账号分散、内容同质和询盘无法沉淀。星辰b2b发帖软件围绕这三条主线设计功能模块。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon">01</div>
+          <h3>多平台账号矩阵管理</h3>
+          <p>把阿里巴巴、慧聪、中国制造网、环球资源以及细分行业站的账号集中托管，分组授权给不同业务员。每个账号独立环境、独立指纹与独立发布节奏，避免同一IP高频操作带来的风险，也让离职交接变得简单。</p>
+        </article>
+        <article class="card">
+          <div class="icon">02</div>
+          <h3>智能内容生成与去重</h3>
+          <p>录入一次产品参数，软件自动生成多套标题、卖点描述与关键词组合，并按平台规则调整长度与格式。内置同义改写与段落重排，使同一产品在每个站点的信息呈现保持差异化，减少被判重复的风险。</p>
+        </article>
+        <article class="card">
+          <div class="icon">03</div>
+          <h3>定时任务与发布监控</h3>
+          <p>支持按周排期、随机间隔与错峰发布，模拟人工操作节奏。任务失败自动重试并截图留痕，异常原因归类为账号、网络、平台规则三类，运营只需处理真正需要人工介入的少数问题。</p>
+        </article>
+        <article class="card">
+          <div class="icon">04</div>
+          <h3>询盘自动回收</h3>
+          <p>软件定时抓取站内信与在线询盘，统一汇总到商机池，并按产品线、国家地区、采购数量自动打标。业务员不必在十几个后台之间来回切换，漏询盘的概率明显下降。</p>
+        </article>
+        <article class="card">
+          <div class="icon">05</div>
+          <h3>关键词与排名追踪</h3>
+          <p>对已发布的信息进行日均关键词排名抽查，输出可见度曲线。哪些标题带来曝光、哪些站点值得追加投入，都能在报表里得到直观答案，而不是凭感觉猜测。</p>
+        </article>
+        <article class="card">
+          <div class="icon">06</div>
+          <h3>团队协作与权限治理</h3>
+          <p>管理员、运营、业务员三级权限清晰，谁能编辑文案、谁能发起任务、谁能导出商机都有据可查。操作日志保留九十天，方便复盘与合规审查，团队规模扩张时也不会失控。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section id="workflow" style="background:#fff;border-block:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Workflow</div>
+        <h2>从一份产品表到全网铺开的四步流程</h2>
+        <p>使用b2b发帖软件并不需要复杂培训，业务员按照熟悉的表格习惯导入数据，剩余工作交给排期引擎。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>导入产品资料</h3>
+          <p>上传Excel或从ERP同步SKU，包含型号、材质、起订量、认证与图片。字段可映射到不同平台的发布模板。</p>
+        </div>
+        <div class="step">
+          <h3>生成差异化文案</h3>
+          <p>选择目标平台后一键生成标题与描述，人工仅需审阅修改重点段落，平均节省七成文案时间。</p>
+        </div>
+        <div class="step">
+          <h3>设置排期与节奏</h3>
+          <p>按行业旺季安排发布密度，设置随机间隔与每日上限，让账号活跃度更自然。</p>
+        </div>
+        <div class="step">
+          <h3>回收数据与商机</h3>
+          <p>任务结束后查看发布回执、排名变化与询盘数量，把有效模板沉淀为团队资产。</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:2.4rem;align-items:center;">
+        <figure style="margin:0;">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80" alt="业务团队在会议中讨论b2b发帖软件的任务排期与平台分工" loading="lazy" style="border-radius:14px;">
+        </figure>
+        <div>
+          <h3>把重复动作交给软件，把判断留给业务</h3>
+          <p>很多企业初期对b2b发帖软件的理解停留在“自动发帖”，实际使用时才发现价值不止于此。排期引擎解决了人力难以维持的稳定输出，内容去重让多平台发布不再互相冲突，而商机池则把散落在各站点的咨询变成了可跟进的线索资产。</p>
+          <p>与此同时，团队的工作方式也在改变。过去业务员需要在发布和打电话之间反复切换，如今发布由系统按计划完成，人只需要处理回执中的高意向询盘与议价沟通，人均有效工作时间反而更高。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section id="insights">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Insights</div>
+        <h2>平台资讯与运营解析</h2>
+        <p>以下内容围绕b2b发帖软件的实际使用场景整理，涵盖选型、节奏控制、内容策略与数据复盘，可按标签筛选或搜索关键词。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索资讯，如：排期、去重、询盘" aria-label="搜索资讯">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="tags" id="tagBar">
+          <button class="tag active" data-tag="all">全部</button>
+          <button class="tag" data-tag="选型">选型</button>
+          <button class="tag" data-tag="内容">内容</button>
+          <button class="tag" data-tag="数据">数据</button>
+          <button class="tag" data-tag="节奏">节奏</button>
+        </div>
+        <span class="filter-note" id="filterNote">共 6 条资讯</span>
+      </div>
+
+      <div class="grid-3" id="articleList">
+        <article class="article-card" data-tag="选型" data-title="中小企业如何挑选合适的b2b发帖软件">
+          <div class="meta">选型 · 2026-11-28</div>
+          <h3>中小企业如何挑选合适的b2b发帖软件</h3>
+          <p>选型时先看目标平台覆盖，再看账号隔离能力，最后才是功能清单的长短。本文给出一份可直接勾选的评估表，帮助采购方在三家以上供应商之间做出比较。</p>
+          <div class="article-actions">
+            <button class="chip-btn like-btn">♡ 点赞 <span class="like-count">36</span></button>
+            <button class="chip-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-tag="内容" data-title="一次录入多平台改写：文案差异化的三条经验">
+          <div class="meta">内容 · 2026-11-19</div>
+          <h3>一次录入多平台改写：文案差异化的三条经验</h3>
+          <p>平台之间的标题长度、参数结构与推荐逻辑都有差别。通过分层变量、段落重排和图片命名规范三件事，可以在批量发布的同时保持信息质量。</p>
+          <div class="article-actions">
+            <button class="chip-btn like-btn">♡ 点赞 <span class="like-count">52</span></button>
+            <button class="chip-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-tag="节奏" data-title="旺季铺货节奏：每日发布上限怎么定">
+          <div class="meta">节奏 · 2026-11-11</div>
+          <h3>旺季铺货节奏：每日发布上限怎么定</h3>
+          <p>发布密度过高容易触发平台限流，过低又难以获得曝光。结合行业旺季与账号历史表现设定阶梯上限，是b2b发帖软件排期配置中最容易被忽略的一步。</p>
+          <div class="article-actions">
+            <button class="chip-btn like-btn">♡ 点赞 <span class="like-count">28</span></button>
+            <button class="chip-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-tag="数据" data-title="询盘回收策略：如何把站内信变成线索池">
+          <div class="meta">数据 · 2026-11-03</div>
+          <h3>询盘回收策略：如何把站内信变成线索池</h3>
+          <p>站内信分散在多个后台，业务员常常错过高意向客户。b2b发帖软件统一回收后，通过国家、采购量、回复时效三个维度打标，让跟进优先级一目了然。</p>
+          <div class="article-actions">
+            <button class="chip-btn like-btn">♡ 点赞 <span class="like-count">41</span></button>
+            <button class="chip-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-tag="数据" data-title="排名追踪的正确读法：不要只看单日波动">
+          <div class="meta">数据 · 2026-10-26</div>
+          <h3>排名追踪的正确读法：不要只看单日波动</h3>
+          <p>单日排名受平台更新影响很大，更有意义的观察窗口是七日均线与关键词覆盖数。报表中同时呈现曝光、点击与询盘，才能判断一条模板是否值得复制。</p>
+          <div class="article-actions">
+            <button class="chip-btn like-btn">♡ 点赞 <span class="like-count">19</span></button>
+            <button class="chip-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-tag="内容" data-title="产品图片规范：批量发布时的隐形门槛">
+          <div class="meta">内容 · 2026-10-15</div>
+          <h3>产品图片规范：批量发布时的隐形门槛</h3>
+          <p>尺寸不统一、命名带乱码、首图信息过多，都会影响审核通过率。统一图片规范后，b2b发帖软件的上传成功率与展现效果都有明显提升。</p>
+          <div class="article-actions">
+            <button class="chip-btn like-btn">♡ 点赞 <span class="like-count">33</span></button>
+            <button class="chip-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-tip" id="emptyTip">没有找到匹配的资讯，换个关键词试试。</div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans" style="background:#fff;border-block:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Plans</div>
+        <h2>按团队规模选择的版本方案</h2>
+        <p>所有版本均含完整的b2b发帖软件核心功能，差别主要在账号数量、并发任务数与数据导出权限。</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>基础版</h3>
+          <div class="amount">¥399<span style="font-size:.9rem;color:var(--muted);font-weight:400;"> /月</span></div>
+          <ul>
+            <li>1个管理员 + 2个业务账号</li>
+            <li>绑定 15 个平台账号</li>
+            <li>每日 100 条发布额度</li>
+            <li>基础关键词排名报表</li>
+          </ul>
+          <a class="btn soft" href="#contact">咨询开通</a>
+        </div>
+        <div class="price-card featured">
+          <h3>团队版</h3>
+          <div class="amount">¥999<span style="font-size:.9rem;color:var(--muted);font-weight:400;"> /月</span></div>
+          <ul>
+            <li>1个管理员 + 8个业务账号</li>
+            <li>绑定 60 个平台账号</li>
+            <li>每日 600 条发布额度</li>
+            <li>询盘自动回收与商机池</li>
+            <li>文案去重与智能改写</li>
+          </ul>
+          <a class="btn" href="#contact">预约演示</a>
+        </div>
+        <div class="price-card">
+          <h3>企业版</h3>
+          <div class="amount">¥2499<span style="font-size:.9rem;color:var(--muted);font-weight:400;"> /月</span></div>
+          <ul>
+            <li>不限业务账号数量</li>
+            <li>绑定 200 个平台账号</li>
+            <li>并发任务与私有部署选项</li>
+            <li>专属实施顾问与季度复盘</li>
+            <li>开放接口对接内部CRM</li>
+          </ul>
+          <a class="btn soft" href="#contact">联系销售</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>关于b2b发帖软件的常见疑问</h2>
+        <p>以下问题来自实施顾问在客户沟通中的高频反馈，点击条目可展开查看详细说明。</p>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">使用b2b发帖软件会不会导致账号异常？<span class="plus">+</span></button>
+        <div class="faq-a"><p>软件本身只模拟合规的人工发布行为，关键在于排期设置是否合理。我们默认开启随机间隔、每日上限与错峰发布，并建议新账号采用较低的发帖密度逐步提升。实施过程中会协助检查平台规则，避免使用违规内容与过频操作。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">支持哪些B2B平台？可以自己添加吗？<span class="plus">+</span></button>
+        <div class="faq-a"><p>目前已覆盖国内外主流综合平台与四十余个细分行业站点，共三百余个发布通道。对于未收录的站点，企业版用户可提交模板需求，技术团队评估后补充适配。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">内容由软件生成，会不会千篇一律？<span class="plus">+</span></button>
+        <div class="faq-a"><p>生成引擎的核心是差异化而非套模板。同一SKU在不同平台会使用不同的标题结构、卖点顺序与参数表述，并保留人工审阅环节。实际使用中，建议把最有竞争力的三段内容设为人工必审段落。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">数据安全性如何保障？<span class="plus">+</span></button>
+        <div class="faq-a"><p>账号凭证采用加密存储，仅用于执行发布任务；操作日志可追溯九十天。企业版支持私有部署，数据完全留在客户自有服务器内。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">试用期能体验到哪些功能？<span class="plus">+</span></button>
+        <div class="faq-a"><p>十四天试用包含团队版的全部功能，绑定账号数量限制为五个，发布额度每日一百条。试用结束后数据保留三十天，方便决定是否转正。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER / CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="tip-banner">
+        <div>
+          <h2>用一次排期，验证b2b发帖软件带来的效率变化</h2>
+          <p>提交企业信息后，实施顾问会在一个工作日内联系您，安排四十分钟的线上演示，并针对您的产品线与目标平台给出发布节奏建议。</p>
+          <p style="margin-bottom:0;">演示内容包括账号矩阵搭建、文案去重测试、询盘回收演示与报表解读。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.8rem;">
+          <button class="btn" id="openContact" style="background:#fff;color:var(--brand-dark);">填写试用申请</button>
+          <button class="btn ghost" id="copyLink">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>b2b发帖软件</h4>
+        <p>星辰b2b发帖软件为外贸与内贸企业提供多平台批量发布、内容去重、商机回收与排名追踪服务。联系电话：400-082-6600，邮箱：service@xingchen-b2b.example。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <p><a href="#features">核心能力</a><br><a href="#workflow">发布流程</a><br><a href="#insights">实战资讯</a></p>
+      </div>
+      <div>
+        <h4>支持服务</h4>
+        <p><a href="#plans">版本价格</a><br><a href="#faq">常见疑问</a><br><a href="#contact">获取试用</a></p>
+      </div>
+      <div>
+        <h4>合规说明</h4>
+        <p>请在遵守各B2B平台规则的前提下使用b2b发帖软件，合理控制发布频率与内容质量。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 星辰b2b发帖软件 · 版权所有</span>
+      <span>页面更新于 2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">关闭</button>
+    <h3 id="modalTitle">申请b2b发帖软件试用</h3>
+    <form id="contactForm">
+      <label for="cname">企业名称</label>
+      <input id="cname" name="cname" type="text" placeholder="请输入公司全称" required>
+      <label for="cphone">联系人电话</label>
+      <input id="cphone" name="cphone" type="tel" placeholder="请输入手机号" required>
+      <label for="cplatform">主要目标平台</label>
+      <select id="cplatform" name="cplatform">
+        <option>阿里巴巴国际站</option>
+        <option>中国制造网</option>
+        <option>慧聪网</option>
+        <option>环球资源</option>
+        <option>其他细分行业站点</option>
+      </select>
+      <label for="cnote">产品线说明</label>
+      <textarea id="cnote" name="cnote" placeholder="简要描述主要产品与月均发帖需求"></textarea>
+      <p style="margin:.9rem 0 .2rem;"><button class="btn" type="submit" style="width:100%;">提交申请</button></p>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"b2b发帖软件",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Web",
+  "description":"星辰b2b发帖软件，支持多平台账号矩阵、内容批量生成去重、定时发布与询盘回收，帮助企业高效完成B2B商机铺货。",
+  "offers":{"@type":"Offer","price":"399","priceCurrency":"CNY"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"1260"}
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 搜索与标签筛选
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var tagBar = document.getElementById('tagBar');
+  var articleList = document.getElementById('articleList');
+  var emptyTip = document.getElementById('emptyTip');
+  var filterNote = document.getElementById('filterNote');
+  var articles = Array.prototype.slice.call(articleList.querySelectorAll('.article-card'));
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    articles.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = (card.getAttribute('data-title') + ' ' + card.querySelector('p').textContent).toLowerCase();
+      var matchTag = (currentTag === 'all') || (tag === currentTag);
+      var matchKw = kw === '' || text.indexOf(kw) !== -1;
+      if(matchTag && matchKw){
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+    filterNote.textContent = '共 ' + visible + ' 条资讯';
+  }
+
+  tagBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    tagBar.querySelectorAll('.tag').forEach(function(t){ t.classList.remove('active'); });
+    btn.classList.add('active');
+    currentTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选资讯');
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞 / 收藏
+  articleList.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var countEl = likeBtn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      if(likeBtn.classList.toggle('liked')){
+        countEl.textContent = n + 1;
+        likeBtn.innerHTML = '♥ 已赞 <span class="like-count">' + (n + 1) + '</span>';
+        showToast('感谢点赞，已记录');
+      } else {
+        countEl.textContent = n - 1;
+        likeBtn.innerHTML = '♡ 点赞 <span class="like-count">' + (n - 1) + '</span>';
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      if(saveBtn.classList.toggle('saved')){
+        saveBtn.textContent = '★ 已收藏';
+        showToast('已加入收藏夹');
+      } else {
+        saveBtn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }
+    }
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 弹窗
+  var modal = document.getElementById('contactModal');
+  var modalClose = document.getElementById('modalClose');
+  document.getElementById('openContact').addEventListener('click', function(){
+    modal.classList.add('open');
+    document.getElementById('cname').focus();
+  });
+  modalClose.addEventListener('click', function(){ modal.classList.remove('open'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    modal.classList.remove('open');
+    this.reset();
+    showToast('申请已提交，顾问将尽快联系您');
+  });
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); });
+    } else {
+      var tmp = document.createElement('textarea');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try { document.execCommand('copy'); showToast('页面链接已复制'); } catch(err){ showToast('复制失败，请手动复制'); }
+      document.body.removeChild(tmp);
+    }
+  });
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ backTop.classList.add('show'); } else { backTop.classList.remove('show'); }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
